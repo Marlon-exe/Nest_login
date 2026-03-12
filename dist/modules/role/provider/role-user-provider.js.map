@@ -1,0 +1,1 @@
+{"version":3,"file":"role-user-provider.js","sourceRoot":"","sources":["../../../../src/modules/role/provider/role-user-provider.ts"],"names":[],"mappings":";;;AACA,mEAAwD;AAE3C,QAAA,gBAAgB,GAAG;IAC5B;QACI,OAAO,EAAE,sBAAsB;QAC/B,UAAU,EAAE,CAAC,UAAsB,EAAE,EAAE,CACnC,UAAU,CAAC,aAAa,CAAC,2BAAQ,CAAC;QACtC,MAAM,EAAE,CAAC,aAAa,CAAC;KAC1B;CACJ,CAAC"}
