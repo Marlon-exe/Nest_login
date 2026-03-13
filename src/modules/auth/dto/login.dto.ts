@@ -1,9 +1,12 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { IsEmail, IsString } from "class-validator";
 
-export class LoginDto{
+export class LoginDto {
+    @ApiProperty({ example: 'admin@test.com' })
     @IsEmail()
-    email:string;
+    email: string;
 
+    @ApiProperty({ example: 'admin123' })
     @IsString()
-    password:string
+    password: string
 }

@@ -20,6 +20,7 @@ const role_dto_1 = require("../dto/role.dto");
 const jwt_guard_1 = require("../../../common/guards/jwt.guard");
 const role_guard_1 = require("../../../common/guards/role.guard");
 const roles_decorator_1 = require("../../../common/decorators/roles.decorator");
+const swagger_1 = require("@nestjs/swagger");
 let RoleController = class RoleController {
     roleService;
     constructor(roleService) {
@@ -213,6 +214,7 @@ let RoleController = class RoleController {
 };
 exports.RoleController = RoleController;
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get all roles' }),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -220,6 +222,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get role by id' }),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -228,6 +231,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Create role' }),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -236,6 +240,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Update role' }),
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
@@ -245,6 +250,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Delete role' }),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -253,6 +259,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "delete", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Assign role to user' }),
     (0, common_1.Post)('assign'),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -261,6 +268,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "assignRole", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get users with roles' }),
     (0, common_1.Get)('users/roles'),
     __param(0, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -268,6 +276,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "getUsersWithRoles", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Update user role' }),
     (0, common_1.Put)('assign/:id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
@@ -277,6 +286,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "updateRole", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Remove user role' }),
     (0, common_1.Delete)('assign/:id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -285,6 +295,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], RoleController.prototype, "removeRole", null);
 exports.RoleController = RoleController = __decorate([
+    (0, swagger_1.ApiTags)('Role'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_guard_1.JwtGuard, role_guard_1.RolesGuard),
     (0, roles_decorator_1.Roles)('admin'),
     (0, common_1.Controller)('role'),

@@ -10,12 +10,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AssignRoleDto = exports.UpdateRoleDto = exports.CreateRoleDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateRoleDto {
     name;
 }
 exports.CreateRoleDto = CreateRoleDto;
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: 'admin' }),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateRoleDto.prototype, "name", void 0);
@@ -25,6 +27,7 @@ class UpdateRoleDto {
 }
 exports.UpdateRoleDto = UpdateRoleDto;
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: 'admin' }),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateRoleDto.prototype, "name", void 0);
@@ -34,10 +37,12 @@ class AssignRoleDto {
 }
 exports.AssignRoleDto = AssignRoleDto;
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: 1 }),
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], AssignRoleDto.prototype, "id_user", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ example: 1 }),
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], AssignRoleDto.prototype, "roleIdRole", void 0);

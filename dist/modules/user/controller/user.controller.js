@@ -18,6 +18,7 @@ const users_services_1 = require("../services/users.services");
 const utils_1 = require("../../../common/utils/utils");
 const user_dto_1 = require("../dto/user.dto");
 const jwt_guard_1 = require("../../../common/guards/jwt.guard");
+const swagger_1 = require("@nestjs/swagger");
 let UserController = class UserController {
     userService;
     constructor(userService) {
@@ -89,6 +90,7 @@ let UserController = class UserController {
 };
 exports.UserController = UserController;
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get my info' }),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Res)({ passthrough: true })),
     __param(1, (0, common_1.Req)()),
@@ -97,6 +99,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "getMe", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Update my info' }),
     (0, common_1.Put)(),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Body)()),
@@ -106,6 +109,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Delete my account' }),
     (0, common_1.Delete)(),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -114,6 +118,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "delete", null);
 exports.UserController = UserController = __decorate([
+    (0, swagger_1.ApiTags)('User'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
     (0, common_1.Controller)('user'),
     __metadata("design:paramtypes", [users_services_1.UserServices])

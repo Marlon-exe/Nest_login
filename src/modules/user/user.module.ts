@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
-import { DatabaseModule } from "src/db/db.module";
+import { DatabaseModule } from "../../db/db.module";
 import { UserController } from "./controller/user.controller";
 import { usersProviders } from "./providers/users.providers";
 import { UserServices } from "./services/users.services";
-import { JwtGuardModule } from "src/common/guards/jwt.module";
+import { JwtGuardModule } from "../..//common/guards/jwt.module";
 
 
 @Module({

@@ -1,12 +1,17 @@
 import { Controller, Get, Post, Put, Delete, Param, Body, Res } from "@nestjs/common";
-import { ProfileService} from "../service/profile.service";
+import { ProfileService } from "../service/profile.service";
 import { CreateProfileDto, UpdateProfileDto } from "../dto/profile.dto";
 import { Utils } from "../../../common/utils/utils";
+import { ApiOperation, ApiTags } from "@nestjs/swagger";
 
+
+@ApiTags('Profiles')
 @Controller('profiles')
 export class ProfileContoller {
     constructor(private readonly profilesService: ProfileService) { }
 
+
+    @ApiOperation({ summary: 'Get all profiles' })
     @Get()
     async findAll(@Res({ passthrough: true }) res: any) {
         try {
@@ -30,6 +35,8 @@ export class ProfileContoller {
 
     }
 
+
+    @ApiOperation({ summary: 'Get profile by id' })
     @Get(':id')
     async findOne(@Param('id') id: string, @Res({ passthrough: true }) res: any) {
         try {
@@ -52,6 +59,8 @@ export class ProfileContoller {
         }
     };
 
+
+    @ApiOperation({ summary: 'Create profile' })
     @Post()
     async create(@Body() createProfileDto: CreateProfileDto, @Res({ passthrough: true }) res: any) {
         try {
@@ -74,6 +83,7 @@ export class ProfileContoller {
         }
     };
 
+    @ApiOperation({ summary: 'Update profile' })
     @Put(':id')
     async update(@Param('id') id: string, @Body() updateProfileDto: UpdateProfileDto, @Res({ passthrough: true }) res: any) {
         try {
@@ -97,6 +107,7 @@ export class ProfileContoller {
     };
 
 
+    @ApiOperation({ summary: 'Delete profile' })
     @Delete(':id')
     async delete(@Param('id') id: string, @Res({ passthrough: true }) res: any) {
         try {

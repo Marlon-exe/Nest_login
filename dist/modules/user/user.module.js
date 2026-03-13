@@ -12,7 +12,7 @@ const db_module_1 = require("../../db/db.module");
 const user_controller_1 = require("./controller/user.controller");
 const users_providers_1 = require("./providers/users.providers");
 const users_services_1 = require("./services/users.services");
-const jwt_module_1 = require("../../common/guards/jwt.module");
+const jwt_module_1 = require("../..//common/guards/jwt.module");
 let UserModule = class UserModule {
 };
 exports.UserModule = UserModule;

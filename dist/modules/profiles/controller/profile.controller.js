@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const profile_service_1 = require("../service/profile.service");
 const profile_dto_1 = require("../dto/profile.dto");
 const utils_1 = require("../../../common/utils/utils");
+const swagger_1 = require("@nestjs/swagger");
 let ProfileContoller = class ProfileContoller {
     profilesService;
     constructor(profilesService) {
@@ -133,6 +134,7 @@ let ProfileContoller = class ProfileContoller {
 };
 exports.ProfileContoller = ProfileContoller;
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get all profiles' }),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -140,6 +142,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProfileContoller.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get profile by id' }),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -148,6 +151,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProfileContoller.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Create profile' }),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -156,6 +160,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProfileContoller.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Update profile' }),
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
@@ -165,6 +170,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProfileContoller.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Delete profile' }),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -173,6 +179,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], ProfileContoller.prototype, "delete", null);
 exports.ProfileContoller = ProfileContoller = __decorate([
+    (0, swagger_1.ApiTags)('Profiles'),
     (0, common_1.Controller)('profiles'),
     __metadata("design:paramtypes", [profile_service_1.ProfileService])
 ], ProfileContoller);
