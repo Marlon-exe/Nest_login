@@ -79,7 +79,7 @@ let AuthService = class AuthService {
         const { email, password } = loginDto;
         const user = await this.userRepository.findOne({
             where: { email },
-            relations: ['role'],
+            relations: ['role', 'role.role', 'profile'],
         });
         if (!user)
             throw new common_1.UnauthorizedException('Incorrect credentials');
@@ -89,6 +89,7 @@ let AuthService = class AuthService {
         const payload = {
             id_user: user.id_user,
             email: user.email,
+            id_profile: user.profile?.id_profile,
             roles: user.role.map(r => r.role?.name),
         };
         const token = this.jwtService.sign(payload);

@@ -43,17 +43,18 @@ export class AuthService {
 
         const user = await this.userRepository.findOne({
             where: { email },
-            relations: ['role'],
+            relations: ['role', 'role.role', 'profile'],
         });
         if (!user) throw new UnauthorizedException('Incorrect credentials');
 
         const isPassword = await bcrypt.compare(password, user.password);
         if (!isPassword) throw new UnauthorizedException('Incorrect credentials');
 
-        const payload = { 
-            id_user: user.id_user, 
+        const payload = {
+            id_user: user.id_user,
             email: user.email,
-            roles: user.role.map(r=> r.role?.name),
+            id_profile: user.profile?.id_profile,
+            roles: user.role.map(r => r.role?.name),
         };
         const token = this.jwtService.sign(payload);
 

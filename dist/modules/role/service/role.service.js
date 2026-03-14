@@ -22,44 +22,65 @@ let RoleService = class RoleService {
         this.roleRepository = roleRepository;
         this.roleUserRepository = roleUserRepository;
     }
-    findAll() {
+    async findAll() {
         return this.roleRepository.find();
     }
-    findOne(id) {
+    async findOne(id) {
         return this.roleRepository.findOne(({
             where: { id_role: id }
         }));
     }
-    create(createRoleDto) {
+    async create(createRoleDto) {
         const role = this.roleRepository.create(createRoleDto);
         return this.roleRepository.save(role);
     }
-    update(id, updateRoleDto) {
-        return this.roleRepository.update(id, updateRoleDto);
+    async update(id, updateRoleDto) {
+        await this.roleRepository.update(id, updateRoleDto);
+        return this.roleRepository.findOne({ where: { id_role: id } });
     }
-    delete(id) {
-        return this.roleRepository.delete(id);
+    async delete(id) {
+        await this.roleRepository.delete(id);
+        return { message: 'Role deleted successfully' };
     }
-    assignRole(assignRoleDto) {
+    async assignRole(assignRoleDto) {
         const roleUser = this.roleUserRepository.create({
             user: { id_user: assignRoleDto.id_user },
             role: { id_role: assignRoleDto.roleIdRole }
         });
         return this.roleUserRepository.save(roleUser);
     }
-    getUsersWithRoles() {
-        return this.roleUserRepository.find({
+    async getUsersWithRoles() {
+        const roleUsers = await this.roleUserRepository.find({
             relations: ['user', 'role'],
         });
+        return roleUsers.map(({ user, ...roleUser }) => ({
+            ...roleUser,
+            user: {
+                id_user: user.id_user,
+                email: user.email,
+            },
+        }));
     }
-    updateRole(id, assignRoleDto) {
-        return this.roleUserRepository.update(id, {
+    async updateRole(id, assignRoleDto) {
+        await this.roleUserRepository.update(id, {
             user: { id_user: assignRoleDto.id_user },
-            role: { id_role: assignRoleDto.roleIdRole }
+            role: { id_role: assignRoleDto.roleIdRole },
         });
+        const roleUser = await this.roleUserRepository.findOne({
+            where: { id_roleuser: id },
+            relations: ['user', 'role'],
+        });
+        if (!roleUser)
+            return null;
+        return {
+            id_roleuser: roleUser.id_roleuser,
+            user: { id_user: roleUser.user.id_user, email: roleUser.user.email },
+            role: { id_role: roleUser.role.id_role, name: roleUser.role.name },
+        };
     }
-    removeRole(id) {
-        return this.roleUserRepository.delete(id);
+    async removeRole(id) {
+        await this.roleUserRepository.delete(id);
+        return { message: 'Role removed successfully' };
     }
 };
 exports.RoleService = RoleService;

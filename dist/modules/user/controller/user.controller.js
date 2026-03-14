@@ -66,33 +66,12 @@ let UserController = class UserController {
             });
         }
     }
-    async delete(req, res) {
-        try {
-            const data = await this.userService.delete(req.user.id_user);
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Ok',
-                value: true,
-                data
-            });
-        }
-        catch (error) {
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    }
 };
 exports.UserController = UserController;
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Get my info' }),
     (0, common_1.Get)(),
-    __param(0, (0, common_1.Res)({ passthrough: true })),
+    __param(0, (0, common_1.Res)()),
     __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object, Object]),
@@ -103,20 +82,11 @@ __decorate([
     (0, common_1.Put)(),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Body)()),
-    __param(2, (0, common_1.Res)({ passthrough: true })),
+    __param(2, (0, common_1.Res)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object, user_dto_1.UpdateUserDto, Object]),
     __metadata("design:returntype", Promise)
 ], UserController.prototype, "update", null);
-__decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Delete my account' }),
-    (0, common_1.Delete)(),
-    __param(0, (0, common_1.Req)()),
-    __param(1, (0, common_1.Res)({ passthrough: true })),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
-    __metadata("design:returntype", Promise)
-], UserController.prototype, "delete", null);
 exports.UserController = UserController = __decorate([
     (0, swagger_1.ApiTags)('User'),
     (0, swagger_1.ApiBearerAuth)(),

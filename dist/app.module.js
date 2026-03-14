@@ -14,6 +14,7 @@ const auth_module_1 = require("./modules/auth/auth.module");
 const profile_module_1 = require("./modules/profiles/profile.module");
 const role_module_1 = require("./modules/role/role.module");
 const user_module_1 = require("./modules/user/user.module");
+const admin_module_1 = require("./modules/admin/admin.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -25,7 +26,8 @@ exports.AppModule = AppModule = __decorate([
             auth_module_1.AuthModule,
             profile_module_1.ProfileModule,
             role_module_1.RoleModule,
-            user_module_1.UserModule
+            user_module_1.UserModule,
+            admin_module_1.AdminModule
         ],
         controllers: [],
         providers: [],

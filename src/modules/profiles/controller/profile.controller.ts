@@ -1,133 +1,60 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, Res } from "@nestjs/common";
+import { Controller, Put, Get, Body, Res, Req, UseGuards } from "@nestjs/common";
 import { ProfileService } from "../service/profile.service";
-import { CreateProfileDto, UpdateProfileDto } from "../dto/profile.dto";
+import { UpdateProfileDto } from "../dto/profile.dto";
 import { Utils } from "../../../common/utils/utils";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
-
+import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { JwtGuard } from "../../../common/guards/jwt.guard";
 
 @ApiTags('Profiles')
+@ApiBearerAuth()
+@UseGuards(JwtGuard)
 @Controller('profiles')
 export class ProfileContoller {
-    constructor(private readonly profilesService: ProfileService) { }
+  constructor(private readonly profilesService: ProfileService) { }
 
-
-    @ApiOperation({ summary: 'Get all profiles' })
-    @Get()
-    async findAll(@Res({ passthrough: true }) res: any) {
-        try {
-            const data = await this.profilesService.findAll();
-            return Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Ok',
-                value: true,
-                data
-            });
-        } catch (error) {
-            return Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-
+  @ApiOperation({ summary: 'Get my profile' })
+  @Get('me')
+  async getMyProfile(@Req() req: any, @Res() res: any) {
+    try {
+      const data = await this.profilesService.findOne(req.user.id_profile);
+      return Utils.serverResponse({
+        response: res,
+        code: 200,
+        msg: 'Ok',
+        value: true,
+        data
+      });
+    } catch (error) {
+      return Utils.serverResponse({
+        response: res,
+        code: 500,
+        msg: error.message,
+        value: false,
+        error: error.message
+      });
     }
+  }
 
-
-    @ApiOperation({ summary: 'Get profile by id' })
-    @Get(':id')
-    async findOne(@Param('id') id: string, @Res({ passthrough: true }) res: any) {
-        try {
-            const data = await this.profilesService.findOne(+id);
-            return Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Ok',
-                value: true,
-                data
-            });
-        } catch (error) {
-            return Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    };
-
-
-    @ApiOperation({ summary: 'Create profile' })
-    @Post()
-    async create(@Body() createProfileDto: CreateProfileDto, @Res({ passthrough: true }) res: any) {
-        try {
-            const data = await this.profilesService.create(createProfileDto);
-            return Utils.serverResponse({
-                response: res,
-                code: 201,
-                msg: 'Profile created',
-                value: true,
-                data
-            });
-        } catch (error) {
-            return Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    };
-
-    @ApiOperation({ summary: 'Update profile' })
-    @Put(':id')
-    async update(@Param('id') id: string, @Body() updateProfileDto: UpdateProfileDto, @Res({ passthrough: true }) res: any) {
-        try {
-            const data = await this.profilesService.update(+id, updateProfileDto);
-            return Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Profile updated',
-                value: true,
-                data
-            });
-        } catch (error) {
-            return Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    };
-
-
-    @ApiOperation({ summary: 'Delete profile' })
-    @Delete(':id')
-    async delete(@Param('id') id: string, @Res({ passthrough: true }) res: any) {
-        try {
-            const data = await this.profilesService.delete(+id);
-            return Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Profile deleted',
-                value: true,
-                data
-            });
-        } catch (error) {
-            return Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-
+  @ApiOperation({ summary: 'Update my profile' })
+  @Put('me')
+  async updateMyProfile(@Req() req: any, @Body() updateProfileDto: UpdateProfileDto, @Res() res: any) {
+    try {
+      const data = await this.profilesService.update(req.user.id_profile, updateProfileDto);
+      return Utils.serverResponse({
+        response: res,
+        code: 200,
+        msg: 'Profile updated',
+        value: true,
+        data
+      });
+    } catch (error) {
+      return Utils.serverResponse({
+        response: res,
+        code: 500,
+        msg: error.message,
+        value: false,
+        error: error.message
+      });
     }
+  }
 }

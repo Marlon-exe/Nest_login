@@ -5,17 +5,21 @@ export declare class UserServices {
     private useRepository;
     constructor(useRepository: Repository<User>);
     findAll(): Promise<{
+        roles: string[];
         id_user: number;
         email: string;
         profile: import("../../profiles/entitie/profile.entity").Profile;
-        role: import("../../role/entities/role-user.entity").RoleUser[];
     }[]>;
     findOne(id: number): Promise<{
+        roles: string[];
         id_user: number;
         email: string;
         profile: import("../../profiles/entitie/profile.entity").Profile;
-        role: import("../../role/entities/role-user.entity").RoleUser[];
     } | null>;
-    update(id: number, updateUserDto: UpdateUserDto): Promise<import("typeorm").UpdateResult>;
-    delete(id: number): Promise<import("typeorm").DeleteResult>;
+    update(id: number, updateUserDto: UpdateUserDto): Promise<{
+        message: string;
+    }>;
+    delete(id: number): Promise<{
+        message: string;
+    }>;
 }

@@ -5,8 +5,10 @@ export declare class ProfileService {
     private profileRepository;
     constructor(profileRepository: Repository<Profile>);
     findAll(): Promise<Profile[]>;
-    findOne(id: number): Promise<Profile[]>;
+    findOne(id: number): Promise<Profile | null>;
     create(createProfileDto: CreateProfileDto): Promise<Profile>;
-    update(id: number, updateProfileDto: UpdateProfileDto): Promise<import("typeorm").UpdateResult>;
-    delete(id: number): Promise<import("typeorm").DeleteResult>;
+    update(id: number, updateProfileDto: UpdateProfileDto): Promise<Profile | null>;
+    delete(id: number): Promise<{
+        message: string;
+    }>;
 }

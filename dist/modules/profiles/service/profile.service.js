@@ -20,23 +20,25 @@ let ProfileService = class ProfileService {
     constructor(profileRepository) {
         this.profileRepository = profileRepository;
     }
-    findAll() {
+    async findAll() {
         return this.profileRepository.find();
     }
-    findOne(id) {
-        return this.profileRepository.find({
+    async findOne(id) {
+        return this.profileRepository.findOne({
             where: { id_profile: id }
         });
     }
-    create(createProfileDto) {
+    async create(createProfileDto) {
         const profile = this.profileRepository.create(createProfileDto);
-        return this.profileRepository.save(profile);
+        return await this.profileRepository.save(profile);
     }
-    update(id, updateProfileDto) {
-        return this.profileRepository.update(id, updateProfileDto);
+    async update(id, updateProfileDto) {
+        await this.profileRepository.update(id, updateProfileDto);
+        return this.profileRepository.findOne({ where: { id_profile: id } });
     }
-    delete(id) {
-        return this.profileRepository.delete(id);
+    async delete(id) {
+        await this.profileRepository.delete(id);
+        return { message: 'Profile deleted successfully' };
     }
 };
 exports.ProfileService = ProfileService;

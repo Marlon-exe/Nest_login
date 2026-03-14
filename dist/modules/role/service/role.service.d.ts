@@ -9,10 +9,31 @@ export declare class RoleService {
     findAll(): Promise<Role[]>;
     findOne(id: number): Promise<Role | null>;
     create(createRoleDto: CreateRoleDto): Promise<Role>;
-    update(id: number, updateRoleDto: UpdateRoleDto): Promise<import("typeorm").UpdateResult>;
-    delete(id: number): Promise<import("typeorm").DeleteResult>;
+    update(id: number, updateRoleDto: UpdateRoleDto): Promise<Role | null>;
+    delete(id: number): Promise<{
+        message: string;
+    }>;
     assignRole(assignRoleDto: AssignRoleDto): Promise<RoleUser>;
-    getUsersWithRoles(): Promise<RoleUser[]>;
-    updateRole(id: number, assignRoleDto: AssignRoleDto): Promise<import("typeorm").UpdateResult>;
-    removeRole(id: number): Promise<import("typeorm").DeleteResult>;
+    getUsersWithRoles(): Promise<{
+        user: {
+            id_user: number;
+            email: string;
+        };
+        id_roleuser: number;
+        role: Role;
+    }[]>;
+    updateRole(id: number, assignRoleDto: AssignRoleDto): Promise<{
+        id_roleuser: number;
+        user: {
+            id_user: number;
+            email: string;
+        };
+        role: {
+            id_role: number;
+            name: string;
+        };
+    } | null>;
+    removeRole(id: number): Promise<{
+        message: string;
+    }>;
 }

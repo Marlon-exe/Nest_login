@@ -11,16 +11,13 @@ const common_1 = require("@nestjs/common");
 const db_module_1 = require("../../db/db.module");
 const role_provider_1 = require("./provider/role.provider");
 const role_service_1 = require("./service/role.service");
-const role_controller_1 = require("./controller/role.controller");
 const role_user_provider_1 = require("./provider/role-user-provider");
-const jwt_module_1 = require("../../common/guards/jwt.module");
 let RoleModule = class RoleModule {
 };
 exports.RoleModule = RoleModule;
 exports.RoleModule = RoleModule = __decorate([
     (0, common_1.Module)({
-        imports: [db_module_1.DatabaseModule, jwt_module_1.JwtGuardModule],
-        controllers: [role_controller_1.RoleController],
+        imports: [db_module_1.DatabaseModule],
         providers: [...role_provider_1.roleProvider, ...role_user_provider_1.roleUserProvider, role_service_1.RoleService],
         exports: [role_service_1.RoleService],
     })

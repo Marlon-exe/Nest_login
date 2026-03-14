@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateUserDto = exports.CreateUserDto = void 0;
+exports.AdminUpdateUserDto = exports.UpdateUserDto = exports.CreateUserDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateUserDto {
@@ -34,27 +34,30 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateUserDto.prototype, "id_profile", void 0);
 class UpdateUserDto {
-    email;
     password;
-    id_profile;
 }
 exports.UpdateUserDto = UpdateUserDto;
-__decorate([
-    (0, swagger_1.ApiProperty)({ example: 'juan@test.com', required: false }),
-    (0, class_validator_1.IsEmail)(),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", String)
-], UpdateUserDto.prototype, "email", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: '123456', required: false }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateUserDto.prototype, "password", void 0);
+class AdminUpdateUserDto {
+    email;
+    password;
+}
+exports.AdminUpdateUserDto = AdminUpdateUserDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: 1, required: false }),
-    (0, class_validator_1.IsNumber)(),
+    (0, swagger_1.ApiProperty)({ example: 'test@test.com', required: false }),
+    (0, class_validator_1.IsEmail)(),
     (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdateUserDto.prototype, "id_profile", void 0);
+    __metadata("design:type", String)
+], AdminUpdateUserDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: '123456', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], AdminUpdateUserDto.prototype, "password", void 0);
 //# sourceMappingURL=user.dto.js.map

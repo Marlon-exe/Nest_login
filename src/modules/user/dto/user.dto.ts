@@ -17,20 +17,22 @@ export class CreateUserDto {
 }
 
 export class UpdateUserDto {
-    @ApiProperty({ example: 'juan@test.com', required: false })
-    @IsEmail()
-    @IsOptional()
-    email?: string;
-
 
     @ApiProperty({ example: '123456', required: false })
     @IsString()
     @IsOptional()
     password?: string;
 
-
-    @ApiProperty({ example: 1, required: false })
-    @IsNumber()
+}
+// admin - puede cambiar email y password
+export class AdminUpdateUserDto {
+    @ApiProperty({ example: 'test@test.com', required: false })
+    @IsEmail()
     @IsOptional()
-    id_profile?: number;
+    email?: string;
+
+    @ApiProperty({ example: '123456', required: false })
+    @IsString()
+    @IsOptional()
+    password?: string;
 }

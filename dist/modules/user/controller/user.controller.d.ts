@@ -5,5 +5,4 @@ export declare class UserController {
     constructor(userService: UserServices);
     getMe(res: any, req: any): Promise<void>;
     update(req: any, updateUserDto: UpdateUserDto, res: any): Promise<void>;
-    delete(req: any, res: any): Promise<void>;
 }

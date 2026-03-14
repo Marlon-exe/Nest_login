@@ -12,12 +12,13 @@ const db_module_1 = require("../../db/db.module");
 const profile_provider_1 = require("./provider/profile.provider");
 const profile_service_1 = require("./service/profile.service");
 const profile_controller_1 = require("./controller/profile.controller");
+const jwt_module_1 = require("../../common/guards/jwt.module");
 let ProfileModule = class ProfileModule {
 };
 exports.ProfileModule = ProfileModule;
 exports.ProfileModule = ProfileModule = __decorate([
     (0, common_1.Module)({
-        imports: [db_module_1.DatabaseModule],
+        imports: [db_module_1.DatabaseModule, jwt_module_1.JwtGuardModule],
         controllers: [profile_controller_1.ProfileContoller],
         providers: [...profile_provider_1.profileProvider, profile_service_1.ProfileService],
         exports: [profile_service_1.ProfileService],

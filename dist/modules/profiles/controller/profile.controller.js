@@ -18,14 +18,15 @@ const profile_service_1 = require("../service/profile.service");
 const profile_dto_1 = require("../dto/profile.dto");
 const utils_1 = require("../../../common/utils/utils");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_guard_1 = require("../../../common/guards/jwt.guard");
 let ProfileContoller = class ProfileContoller {
     profilesService;
     constructor(profilesService) {
         this.profilesService = profilesService;
     }
-    async findAll(res) {
+    async getMyProfile(req, res) {
         try {
-            const data = await this.profilesService.findAll();
+            const data = await this.profilesService.findOne(req.user.id_profile);
             return utils_1.Utils.serverResponse({
                 response: res,
                 code: 200,
@@ -40,57 +41,13 @@ let ProfileContoller = class ProfileContoller {
                 code: 500,
                 msg: error.message,
                 value: false,
-                error
+                error: error.message
             });
         }
     }
-    async findOne(id, res) {
+    async updateMyProfile(req, updateProfileDto, res) {
         try {
-            const data = await this.profilesService.findOne(+id);
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Ok',
-                value: true,
-                data
-            });
-        }
-        catch (error) {
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    }
-    ;
-    async create(createProfileDto, res) {
-        try {
-            const data = await this.profilesService.create(createProfileDto);
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 201,
-                msg: 'Profile created',
-                value: true,
-                data
-            });
-        }
-        catch (error) {
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
-            });
-        }
-    }
-    ;
-    async update(id, updateProfileDto, res) {
-        try {
-            const data = await this.profilesService.update(+id, updateProfileDto);
+            const data = await this.profilesService.update(req.user.id_profile, updateProfileDto);
             return utils_1.Utils.serverResponse({
                 response: res,
                 code: 200,
@@ -105,81 +62,35 @@ let ProfileContoller = class ProfileContoller {
                 code: 500,
                 msg: error.message,
                 value: false,
-                error
-            });
-        }
-    }
-    ;
-    async delete(id, res) {
-        try {
-            const data = await this.profilesService.delete(+id);
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 200,
-                msg: 'Profile deleted',
-                value: true,
-                data
-            });
-        }
-        catch (error) {
-            return utils_1.Utils.serverResponse({
-                response: res,
-                code: 500,
-                msg: error.message,
-                value: false,
-                error
+                error: error.message
             });
         }
     }
 };
 exports.ProfileContoller = ProfileContoller;
 __decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Get all profiles' }),
-    (0, common_1.Get)(),
-    __param(0, (0, common_1.Res)({ passthrough: true })),
+    (0, swagger_1.ApiOperation)({ summary: 'Get my profile' }),
+    (0, common_1.Get)('me'),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Res)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
-], ProfileContoller.prototype, "findAll", null);
+], ProfileContoller.prototype, "getMyProfile", null);
 __decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Get profile by id' }),
-    (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Res)({ passthrough: true })),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
-    __metadata("design:returntype", Promise)
-], ProfileContoller.prototype, "findOne", null);
-__decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Create profile' }),
-    (0, common_1.Post)(),
-    __param(0, (0, common_1.Body)()),
-    __param(1, (0, common_1.Res)({ passthrough: true })),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [profile_dto_1.CreateProfileDto, Object]),
-    __metadata("design:returntype", Promise)
-], ProfileContoller.prototype, "create", null);
-__decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Update profile' }),
-    (0, common_1.Put)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, swagger_1.ApiOperation)({ summary: 'Update my profile' }),
+    (0, common_1.Put)('me'),
+    __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Body)()),
-    __param(2, (0, common_1.Res)({ passthrough: true })),
+    __param(2, (0, common_1.Res)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, profile_dto_1.UpdateProfileDto, Object]),
+    __metadata("design:paramtypes", [Object, profile_dto_1.UpdateProfileDto, Object]),
     __metadata("design:returntype", Promise)
-], ProfileContoller.prototype, "update", null);
-__decorate([
-    (0, swagger_1.ApiOperation)({ summary: 'Delete profile' }),
-    (0, common_1.Delete)(':id'),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Res)({ passthrough: true })),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
-    __metadata("design:returntype", Promise)
-], ProfileContoller.prototype, "delete", null);
+], ProfileContoller.prototype, "updateMyProfile", null);
 exports.ProfileContoller = ProfileContoller = __decorate([
     (0, swagger_1.ApiTags)('Profiles'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_guard_1.JwtGuard),
     (0, common_1.Controller)('profiles'),
     __metadata("design:paramtypes", [profile_service_1.ProfileService])
 ], ProfileContoller);

@@ -11,26 +11,28 @@ export class ProfileService {
         private profileRepository: Repository<Profile>
     ) { }
 
-    findAll() {
-        return this.profileRepository.find();
+    async findAll() {
+        return  this.profileRepository.find();
     }
 
-    findOne(id: number) {
-        return this.profileRepository.find({
+    async findOne(id: number) {
+        return this.profileRepository.findOne({
             where: { id_profile: id }
         });
     }
 
-    create(createProfileDto: CreateProfileDto) {
+    async create(createProfileDto: CreateProfileDto) {
         const profile = this.profileRepository.create(createProfileDto);
-        return this.profileRepository.save(profile);
+        return await this.profileRepository.save(profile);
     }
 
-    update(id: number, updateProfileDto: UpdateProfileDto) {
-        return this.profileRepository.update(id, updateProfileDto);
+    async update(id: number, updateProfileDto: UpdateProfileDto) {
+        await this.profileRepository.update(id, updateProfileDto);
+        return this.profileRepository.findOne({ where: { id_profile: id } });
     }
 
-    delete(id: number) {
-        return this.profileRepository.delete(id);
+    async delete(id: number) {
+        await this.profileRepository.delete(id);
+        return { message: 'Profile deleted successfully' };
     }
 }
